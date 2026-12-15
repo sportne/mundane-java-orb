@@ -16,13 +16,13 @@ jobs:
       matrix:
         java: [ '21', '25' ]
     steps:
-      - uses: actions/checkout@v6.0.2
+      - uses: actions/checkout@v7.0.1
       - uses: graalvm/setup-graalvm@v1.6.7
         with:
           java-version: ${{ matrix.java }}
           distribution: graalvm
           native-image-job-reports: true
-      - uses: gradle/actions/setup-gradle@v5.0.2
+      - uses: gradle/actions/setup-gradle@v6.3.0
       - name: Verify Native Image is available
         run: native-image --version
       - name: Build and execute representative native binaries
